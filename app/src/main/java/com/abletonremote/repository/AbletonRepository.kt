@@ -282,7 +282,10 @@ class AbletonRepository(
     fun play() = activeConn()?.send("/live/song/start_playing")
     fun stop() = activeConn()?.send("/live/song/stop_playing")
     fun continuePlaying() = activeConn()?.send("/live/song/continue_playing")
-    fun record() = activeConn()?.send("/live/song/trigger_session_record")
+    fun record() = activeConn()?.send(
+        "/live/song/set/record_mode",
+        if (_transportState.value.isRecording) 0 else 1
+    )
     fun undo() = activeConn()?.send("/live/song/undo")
     fun redo() = activeConn()?.send("/live/song/redo")
     fun tapTempo() = activeConn()?.send("/live/song/tap_tempo")
